@@ -1,53 +1,32 @@
-# 📡 Telco Customer Churn & Revenue Retention Intelligence Dashboard
+# Telco Customer Churn and Revenue Retention Intelligence Dashboard
 
-An interactive Decision Support System (DSS) built with Streamlit and Scikit-Learn to predict customer churn risk, visualize metrics, and prioritize customer retention strategies for customer success teams.
+An interactive decision support dashboard built with Streamlit, Plotly, and Scikit-Learn to estimate customer churn risk, quantify annualized revenue at risk, and prioritize retention outreach for customer success teams.
 
-## 🚀 Project Overview
+## Diagnostics Preview
 
-This application helps telco operators identify at-risk customers, calculate potential annualized revenue-at-risk, and access a curated lists of high-priority retention targets based on custom ML models.
+![Telco Customer Churn Diagnostics](ANALYSIS.png)
 
-## 📁 System Directory Structure
+## Project Overview
 
-```
+This application helps telecom operators identify customers likely to churn, estimate potential annualized revenue at risk, and review a ranked list of high-priority retention targets. It combines real-time customer profile scoring with interactive probability and revenue visuals alongside a searchable list of top retention targets.
+
+## Key Features
+
+* Real-time churn probability scoring across customer demographics, services, contract terms, and billing inputs.
+* Risk band classification (`Critical`, `High`, `Medium`, `Low`) with recommended follow-up guidance.
+* Annualized revenue at risk and retention priority score calculations (`churn_probability * monthly_charges`).
+* Interactive Plotly gauge and revenue comparison charts in the diagnostics view.
+* Searchable table and chart for the top 100 high-value retention targets.
+
+## Repository Structure
+
+```text
 deploy_app/
-├── app.py                            # Streamlit Dashboard App
-├── telco_churn_best_model.joblib      # Serialized Logistic Regression Model
-├── top_100_retention_targets.csv      # Top 100 high-value retention targets
-├── requirements.txt                  # Python dependency list
-├── runtime.txt                       # Target Python environment specification
-├── .gitignore                        # Standard Git ignore configurations
-└── README.md                         # Project documentation (this file)
-```
-
-## 🛠️ Local Installation & Setup
-
-To run this dashboard locally, follow these steps:
-
-1. **Clone or navigate** to the deployment directory:
-   ```bash
-   cd deploy_app
-   ```
-
-2. **Create a virtual environment** and activate it:
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows, use `venv\\Scripts\\activate`
-   ```
-
-3. **Install the required packages**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Launch the Streamlit dashboard**:
-   ```bash
-   streamlit run app.py
-   ```
-
-## ☁️ Deployment on Render
-
-This codebase is optimized for seamless deployment as a **Web Service** on [Render](https://render.com/):
-
-- **Build Command**: `pip install -r requirements.txt`
-- **Start Command**: `streamlit run app.py --server.port $PORT --server.address 0.0.0.0`
-- **Environment Runtime**: `Python` (using version specified in `runtime.txt`)
+├── ANALYSIS.png
+├── app.py
+├── telco_churn_best_model.joblib
+├── top_100_retention_targets.csv
+├── requirements.txt
+├── runtime.txt
+├── .gitignore
+└── README.md
